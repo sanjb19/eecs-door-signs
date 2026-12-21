@@ -18,6 +18,13 @@ let signs = JSON.parse(
 ) || [emptySign()];
 
 // Generate input fields
+const disciplines = [
+    "Cybersecurity & Software Engineering",
+    "Data Science",
+    "Human-Centred Computing",
+    "Imaging, Sensing & Biomedical Engineering",
+    "Power, Energy & Control Engineering"
+];
 
 function renderInputs() {
     const container = document.getElementById("sign-inputs");
@@ -30,8 +37,17 @@ function renderInputs() {
             <h3>Sign ${index + 1}</h3>
 
             <label>Discipline</label>
-            <input data-field="discipline"
-                placeholder="Discipline name">
+            <select class="discipline-select">
+                <option value="">Select a discipline</option>
+                ${disciplines.map(d =>
+                    `<option value="${d}">${d}</option>`
+                ).join("")}
+                <option value="custom">Custom discipline</option>
+            </select>
+
+            <input class="custom-discipline"
+                placeholder="Enter custom discipline"
+                hidden>
 
             <label>Staff name</label>
             <input data-field="name"
@@ -57,6 +73,36 @@ function renderInputs() {
             <button class="remove">Remove</button>
             <hr>
         `;
+
+        const disciplineSelect = section.querySelector(".discipline-select");
+        const customDiscipline = section.querySelector(".custom-discipline");
+
+        const isCustom = sign.discipline &&
+            !disciplines.includes(sign.discipline);
+
+        disciplineSelect.value = isCustom
+            ? "custom"
+            : sign.discipline;
+
+        customDiscipline.hidden = !isCustom;
+        customDiscipline.value = isCustom ? sign.discipline : "";
+
+        disciplineSelect.addEventListener("change", () => {
+            const custom = disciplineSelect.value === "custom";
+
+            customDiscipline.hidden = !custom;
+
+            sign.discipline = custom
+                ? customDiscipline.value
+                : disciplineSelect.value;
+
+            renderPreview();
+        });
+
+        customDiscipline.addEventListener("input", () => {
+            sign.discipline = customDiscipline.value;
+            renderPreview();
+        });
 
         section.querySelectorAll("input[data-field]").forEach(input =>
             {
@@ -154,7 +200,7 @@ function renderPreview() {
         "eecs-signs",
         JSON.stringify(signs)
     );
-    
+
     const container = document.getElementById("pages");
     container.innerHTML = "";
 

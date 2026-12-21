@@ -300,3 +300,16 @@ button:hover {
 .character-counter.limit-reached {
     color: #b42318;
 }
+
+.discipline-select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+    font: inherit;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.custom-discipline[hidden] {
+    display: none;
+}
