@@ -11,6 +11,9 @@
 
     <aside id="input-panel">
         <h1>EECS Signage Generator</h1>
+        <button id="about-link" type="button">
+            About &amp; Help
+        </button>
 
         <div id="sign-inputs"></div>
 
@@ -27,6 +30,60 @@
     </main>
 
     <script src="script.js"></script>
+    <dialog id="about-dialog">
+        <h2>About this tool</h2>
 
+        <p>
+        This is a simple browser-based tool to make creating and printing EECS door signs a little easier, without having to manually edit templates or adjust formatting. Made 100% by ChatGPT (this is not a matter of pride lol).
+        </p>
+
+        <h3>What it can currently do</h3>
+        <ul>
+            <li>Create and duplicate multiple signs.</li>
+            <li>Select predefined or custom disciplines.</li>
+            <li>Include designations and desk numbers.</li>
+            <li>Automatically resize longer text.</li>
+            <li>Preview signs as you enter information.</li>
+            <li>Arrange two signs per A4 page.</li>
+            <li>Print or save signs as a PDF.</li>
+            <li>Retain your work when refreshing.</li>
+        </ul>
+
+        <h3>What I'd like to addd in the future</h3>
+        <ul>
+            <li>Multiple staff members on one sign.</li>
+            <li>Alternative sign layouts.</li>
+            <li>Bulk creation from Excel or CSV.</li>
+            <li>Interface and usability improvements.</li>
+        </ul>
+
+        <h3>A few things to note</h3>
+        <p>
+            No login or installation is required.
+            Information stays within your browser session.
+            Remember to save or print your signs before closing the tab!
+        </p>
+        <p>
+            When printing, enable background graphics
+            and disable headers and footers.
+        </p>
+
+        <h3>Thoughts & Ideas?</h3>
+        <p>
+            <a href="mailto:uqsbhatn@uq.edu.au?subject=EECS%20Door%20Sign%20Generator%20Feedback">
+            Email me!
+            </a>
+        </p>
+
+        <p>
+            <a href="YOUR-REPOSITORY-URL"
+            target="_blank"
+            rel="noopener noreferrer">
+                View GitHub repository
+            </a>
+        </p>
+
+        <button id="close-about">Close</button>
+    </dialog>
 </body>
 </html>
