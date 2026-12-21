@@ -13,7 +13,9 @@ const emptySign = () => ({
     people: [emptyPerson()]
 });
 
-let signs = [emptySign()];
+let signs = JSON.parse(
+    sessionStorage.getItem("eecs-signs")
+) || [emptySign()];
 
 // Generate input fields
 
@@ -148,6 +150,11 @@ function fitText(element, minSize) {
 }
 
 function renderPreview() {
+    sessionStorage.setItem(
+        "eecs-signs",
+        JSON.stringify(signs)
+    );
+    
     const container = document.getElementById("pages");
     container.innerHTML = "";
 
