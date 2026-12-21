@@ -277,3 +277,12 @@ button:hover {
 .desk-label:not(:empty) + .staff-name {
     margin-top: 2mm;
 }
+
+/* Prevent text wrapping */
+
+.staff-name,
+.discipline,
+.designation,
+.email {
+    white-space: nowrap;
+}

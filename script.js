@@ -106,6 +106,20 @@ function renderInputs() {
 
 // Generate signage and paginate
 
+function fitText(element, minSize) {
+    let size = parseFloat(
+        getComputedStyle(element).fontSize
+    );
+
+    while (
+        element.scrollWidth > element.clientWidth &&
+        size > minSize
+    ) {
+        size -= 0.5;
+        element.style.fontSize = size + "px";
+    }
+}
+
 function renderPreview() {
     const container = document.getElementById("pages");
     container.innerHTML = "";
@@ -155,6 +169,11 @@ function renderPreview() {
                 : "";
 
             container.lastElementChild.appendChild(element);
+            
+            fitText(element.querySelector(".staff-name"), 29);
+            fitText(element.querySelector(".discipline"), 18);
+            fitText(element.querySelector(".designation"), 16);
+            fitText(element.querySelector(".email"), 16);
         });
 
     const pageCount = Math.ceil(signs.length / 2);
