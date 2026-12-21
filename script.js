@@ -62,6 +62,18 @@ function renderInputs() {
             input.value = field === "discipline"
                 ? sign[field]
                 : sign.people[0][field];
+                
+            const counter = document.createElement("div");
+                counter.className = "character-counter";
+
+                function updateCounter() {
+                    counter.textContent =
+                        `${input.value.length} characters`;
+                }
+
+                input.after(counter);
+                input.addEventListener("input", updateCounter);
+                updateCounter();
 
             input.addEventListener("input", () => {
                 if (field === "discipline") {

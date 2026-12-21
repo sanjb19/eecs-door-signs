@@ -286,3 +286,13 @@ button:hover {
 .email {
     white-space: nowrap;
 }
+
+/* Character counters */
+
+.character-counter {
+    font-size: 11px;
+    color: #777;
+    text-align: right;
+    margin-top: -12px;
+    margin-bottom: 16px;
+}
