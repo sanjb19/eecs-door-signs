@@ -90,7 +90,8 @@ button:hover {
     --dark-purple: #3b1b57;
     --page-width: 210mm;
     --page-height: 297mm;
-    --sign-height: 148.5mm;
+    --sign-height: 147mm;
+    --cutting-gap: 3mm;
 }
 
 /* A4 page */
@@ -100,6 +101,14 @@ button:hover {
     height: var(--page-height);
     background: white;
     box-shadow: 0 2px 10px #00000020;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--cutting-gap);
+    overflow: hidden;
+}
+
+.page .sign {
     flex-shrink: 0;
 }
 
@@ -190,10 +199,23 @@ button:hover {
     }
 
     .page {
-        margin: 0;
-        box-shadow: none;
-        break-after: page;
-        break-inside: avoid;
+    display: block;
+    width: 210mm;
+    height: 296mm;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    overflow: hidden;
+    break-after: page;
+    break-inside: avoid;
+    }
+
+    .page .sign {
+        height: 146.5mm;
+    }
+
+    .page .sign + .sign {
+        margin-top: 3mm;
     }
 
     .page:last-child {
