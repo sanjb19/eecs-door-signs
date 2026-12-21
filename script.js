@@ -34,18 +34,31 @@ function renderInputs() {
             <label>Staff name</label>
             <input data-field="name"
                 placeholder="Staff member's name">
+            
+            <div class="designation"></div>
+                
+            <label>Designation (optional)</label>
+            <input data-field="designation"
+                placeholder="Position or job title">
 
             <label>Email</label>
             <input data-field="email"
                 placeholder="Email address">
+            <label>
+                <input type="checkbox" class="desk-toggle">
+                Show desk number
+            </label>
+
+            <input class="desk-number" placeholder="Desk number">
 
             <button class="duplicate">Duplicate</button>
             <button class="remove">Remove</button>
             <hr>
         `;
 
-        section.querySelectorAll("input").forEach(input => {
-            const field = input.dataset.field;
+        section.querySelectorAll("input[data-field]").forEach(input =>
+            {
+                const field = input.dataset.field;
             input.value = field === "discipline"
                 ? sign[field]
                 : sign.people[0][field];
@@ -59,6 +72,23 @@ function renderInputs() {
                 renderPreview();
             });
         });
+        const deskToggle = section.querySelector(".desk-toggle");
+        const deskInput = section.querySelector(".desk-number");
+
+        deskToggle.checked = sign.showDeskNumber;
+        deskInput.value = sign.deskNumber;
+        deskInput.hidden = !sign.showDeskNumber;
+
+        deskToggle.onchange = () => {
+            sign.showDeskNumber = deskToggle.checked;
+            deskInput.hidden = !deskToggle.checked;
+            renderPreview();
+        };
+
+        deskInput.oninput = () => {
+            sign.deskNumber = deskInput.value;
+            renderPreview();
+        };
 
         section.querySelector(".duplicate").onclick = () => {
             signs.splice(index + 1, 0, structuredClone(sign));
@@ -99,7 +129,9 @@ function renderPreview() {
                     School of Electrical Engineering and Computer Science
                 </div>
                 <div class="discipline"></div>
+                <div class="desk-label"></div>
                 <div class="staff-name"></div>
+                <div class="designation"></div>
                 <div class="email"></div>
             </div>
 
@@ -111,12 +143,19 @@ function renderPreview() {
 
         element.querySelector(".staff-name").textContent =
             sign.people[0].name || "Staff member's name";
+        
+        element.querySelector(".designation").textContent =
+            sign.people[0].designation;
 
         element.querySelector(".email").textContent =
             "Email: " + (sign.people[0].email || "Email address");
+        element.querySelector(".desk-label").textContent =
+            sign.showDeskNumber && sign.deskNumber
+                ? "Desk: " + sign.deskNumber
+                : "";
 
-        container.lastElementChild.appendChild(element);
-    });
+            container.lastElementChild.appendChild(element);
+        });
 
     const pageCount = Math.ceil(signs.length / 2);
 

@@ -231,3 +231,49 @@ button:hover {
         print-color-adjust: exact;
     }
 }
+
+/* Optional designation */
+
+.designation {
+    font-size: 16pt;
+    margin-top: 1mm;
+}
+
+.designation:empty {
+    display: none;
+}
+
+/* Desk number */
+
+.desk-toggle {
+    width: auto;
+    margin-right: 6px;
+}
+
+.purple-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 36pt;
+    font-weight: bold;
+}
+
+/* Desk number and email typography */
+
+.desk-label,
+.email {
+    font-size: 16pt;
+}
+
+.desk-label {
+    margin-top: 4mm;
+}
+
+.desk-label:empty {
+    display: none;
+}
+
+.desk-label:not(:empty) + .staff-name {
+    margin-top: 2mm;
+}
