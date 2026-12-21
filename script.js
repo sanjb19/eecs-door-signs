@@ -1,8 +1,16 @@
 
-const emptySign = () => ({
-    discipline: "",
+const emptyPerson = () => ({
     name: "",
+    designation: "",
     email: ""
+});
+
+const emptySign = () => ({
+    layout: "single",
+    discipline: "",
+    showDeskNumber: false,
+    deskNumber: "",
+    people: [emptyPerson()]
 });
 
 let signs = [emptySign()];
@@ -38,16 +46,22 @@ function renderInputs() {
 
         section.querySelectorAll("input").forEach(input => {
             const field = input.dataset.field;
-            input.value = sign[field];
+            input.value = field === "discipline"
+                ? sign[field]
+                : sign.people[0][field];
 
             input.addEventListener("input", () => {
-                signs[index][field] = input.value;
+                if (field === "discipline") {
+                    sign[field] = input.value;
+                } else {
+                    sign.people[0][field] = input.value;
+                }
                 renderPreview();
             });
         });
 
         section.querySelector(".duplicate").onclick = () => {
-            signs.splice(index + 1, 0, { ...sign });
+            signs.splice(index + 1, 0, structuredClone(sign));
             render();
         };
 
@@ -96,10 +110,10 @@ function renderPreview() {
             sign.discipline || "Discipline name";
 
         element.querySelector(".staff-name").textContent =
-            sign.name || "Staff member's name";
+            sign.people[0].name || "Staff member's name";
 
         element.querySelector(".email").textContent =
-            "Email: " + (sign.email || "Email address");
+            "Email: " + (sign.people[0].email || "Email address");
 
         container.lastElementChild.appendChild(element);
     });
