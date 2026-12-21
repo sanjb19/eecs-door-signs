@@ -62,18 +62,33 @@ function renderInputs() {
             input.value = field === "discipline"
                 ? sign[field]
                 : sign.people[0][field];
-                
-            const counter = document.createElement("div");
+            const limits = {
+                name: 50,
+                designation: 50,
+                email: 40
+            };
+
+            if (limits[field]) {
+                input.maxLength = limits[field];
+            }    
+            if (limits[field]) {
+                const counter = document.createElement("div");
                 counter.className = "character-counter";
 
                 function updateCounter() {
                     counter.textContent =
-                        `${input.value.length} characters`;
+                        `${input.value.length} / ${limits[field]}`;
+
+                    counter.classList.toggle(
+                        "limit-reached",
+                        input.value.length >= limits[field]
+                    );
                 }
 
                 input.after(counter);
                 input.addEventListener("input", updateCounter);
                 updateCounter();
+            }
 
             input.addEventListener("input", () => {
                 if (field === "discipline") {
@@ -174,7 +189,8 @@ function renderPreview() {
             sign.people[0].designation;
 
         element.querySelector(".email").textContent =
-            "Email: " + (sign.people[0].email || "Email address");
+            sign.people[0].email || "Email address";
+
         element.querySelector(".desk-label").textContent =
             sign.showDeskNumber && sign.deskNumber
                 ? "Desk: " + sign.deskNumber

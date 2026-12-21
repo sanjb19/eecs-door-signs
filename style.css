@@ -296,3 +296,7 @@ button:hover {
     margin-top: -12px;
     margin-bottom: 16px;
 }
+
+.character-counter.limit-reached {
+    color: #b42318;
+}
