@@ -1,0 +1,138 @@
+
+const emptySign = () => ({
+    discipline: "",
+    name: "",
+    email: ""
+});
+
+let signs = [emptySign()];
+
+// Generate input fields
+
+function renderInputs() {
+    const container = document.getElementById("sign-inputs");
+    container.innerHTML = "";
+
+    signs.forEach((sign, index) => {
+        const section = document.createElement("section");
+
+        section.innerHTML = `
+            <h3>Sign ${index + 1}</h3>
+
+            <label>Discipline</label>
+            <input data-field="discipline"
+                placeholder="Discipline name">
+
+            <label>Staff name</label>
+            <input data-field="name"
+                placeholder="Staff member's name">
+
+            <label>Email</label>
+            <input data-field="email"
+                placeholder="Email address">
+
+            <button class="duplicate">Duplicate</button>
+            <button class="remove">Remove</button>
+            <hr>
+        `;
+
+        section.querySelectorAll("input").forEach(input => {
+            const field = input.dataset.field;
+            input.value = sign[field];
+
+            input.addEventListener("input", () => {
+                signs[index][field] = input.value;
+                renderPreview();
+            });
+        });
+
+        section.querySelector(".duplicate").onclick = () => {
+            signs.splice(index + 1, 0, { ...sign });
+            render();
+        };
+
+        section.querySelector(".remove").onclick = () => {
+            signs.splice(index, 1);
+            render();
+        };
+
+        container.appendChild(section);
+    });
+}
+
+// Generate signage and paginate
+
+function renderPreview() {
+    const container = document.getElementById("pages");
+    container.innerHTML = "";
+
+    signs.forEach((sign, index) => {
+        if (index % 2 === 0) {
+            const page = document.createElement("div");
+            page.className = "page";
+            container.appendChild(page);
+        }
+
+        const element = document.createElement("div");
+        element.className = "sign";
+
+        element.innerHTML = `
+            <img class="sign-banner"
+                src="assets/uq-banner.jpg" alt="UQ banner">
+
+            <div class="sign-content">
+                <div class="school">
+                    School of Electrical Engineering and Computer Science
+                </div>
+                <div class="discipline"></div>
+                <div class="staff-name"></div>
+                <div class="email"></div>
+            </div>
+
+            <div class="purple-block"></div>
+        `;
+
+        element.querySelector(".discipline").textContent =
+            sign.discipline || "Discipline name";
+
+        element.querySelector(".staff-name").textContent =
+            sign.name || "Staff member's name";
+
+        element.querySelector(".email").textContent =
+            "Email: " + (sign.email || "Email address");
+
+        container.lastElementChild.appendChild(element);
+    });
+
+    const pageCount = Math.ceil(signs.length / 2);
+
+    document.getElementById("page-count").textContent =
+        `${signs.length} sign(s) · ${pageCount} A4 page(s)`;
+}
+
+// Refresh the interface
+
+function render() {
+    renderInputs();
+    renderPreview();
+}
+
+// Button actions
+
+document.getElementById("add-sign").onclick = () => {
+    signs.push(emptySign());
+    render();
+};
+
+document.getElementById("reset").onclick = () => {
+    signs = [emptySign()];
+    render();
+};
+
+document.getElementById("print").onclick = () => {
+    window.print();
+};
+
+// Initialise
+
+render();

@@ -1,0 +1,211 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eeeeee;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Input panel */
+
+#input-panel {
+    width: 320px;
+    flex-shrink: 0;
+    padding: 24px;
+    background: white;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    border-right: 1px solid #dddddd;
+}
+
+h1 {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font: inherit;
+}
+
+button {
+    padding: 10px 14px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+button:hover {
+    background: #f5f5f5;
+}
+
+#print {
+    width: 100%;
+    background: #51247a;
+    color: white;
+    border: none;
+}
+
+/* Preview panel */
+
+#preview-panel {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+    overflow: auto;
+}
+
+#pages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+/******** Signage Styling *********/
+
+/* Sign dimensions and branding */
+
+:root {
+    --uq-purple: #51247a;
+    --dark-purple: #3b1b57;
+    --page-width: 210mm;
+    --page-height: 297mm;
+    --sign-height: 148.5mm;
+}
+
+/* A4 page */
+
+.page {
+    width: var(--page-width);
+    height: var(--page-height);
+    background: white;
+    box-shadow: 0 2px 10px #00000020;
+    flex-shrink: 0;
+}
+
+/* Individual sign */
+
+.sign {
+    width: 100%;
+    height: var(--sign-height);
+    position: relative;
+    overflow: hidden;
+    background: white;
+}
+
+.sign-banner {
+    width: 100%;
+    height: 38mm;
+    background: var(--uq-purple);
+    display: block;
+    object-fit: cover;
+}
+
+.sign-content {
+    padding: 6mm 10mm 0 20mm;
+}
+
+.school {
+    color: var(--uq-purple);
+    font-size: 11pt;
+    font-weight: bold;
+}
+
+.discipline {
+    font-size: 18pt;
+    font-weight: bold;
+    margin-top: 4mm;
+}
+
+.staff-name {
+    font-size: 32pt;
+    font-weight: bold;
+    margin-top: 8mm;
+}
+
+.email {
+    font-size: 12pt;
+    margin-top: 4mm;
+}
+
+.purple-block {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50%;
+    height: 40mm;
+    background: var(--dark-purple);
+}
+
+/***** Print settings *****/
+
+
+/* Print settings */
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        display: block;
+    }
+
+    #input-panel {
+        display: none;
+    }
+
+    #preview-panel {
+        padding: 0;
+        margin: 0;
+        overflow: visible;
+    }
+
+    #pages {
+        display: block;
+    }
+
+    .page {
+        margin: 0;
+        box-shadow: none;
+        break-after: page;
+        break-inside: avoid;
+    }
+
+    .page:last-child {
+        break-after: auto;
+    }
+
+    .sign {
+        break-inside: avoid;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
