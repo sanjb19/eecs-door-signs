@@ -38,17 +38,17 @@ function renderInputs() {
         section.innerHTML = `
             <h3>Sign ${index + 1}</h3>
 
-            <label>Discipline</label>
+            <label>Discipline or Office</label>
             <select class="discipline-select">
-                <option value="">Select a discipline</option>
+                <option value="">Select a Discipline</option>
                 ${disciplines.map(d =>
                     `<option value="${d}">${d}</option>`
                 ).join("")}
-                <option value="custom">Custom discipline</option>
+                <option value="custom">Custom</option>
             </select>
 
             <input class="custom-discipline"
-                placeholder="Enter custom discipline"
+                placeholder="Organisation, department or office"
                 hidden>
 
             <label>Staff name</label>
@@ -57,7 +57,7 @@ function renderInputs() {
             
             <div class="designation"></div>
                 
-            <label>Designation (optional)</label>
+            <label>Designation</label>
             <input data-field="designation"
                 placeholder="Position or job title">
 
@@ -85,7 +85,7 @@ function renderInputs() {
             <hr>
         `;
 
-        const disciplineSelect = section.querySelector(".discipline-select");
+    const disciplineSelect = section.querySelector(".discipline-select");
     const customDiscipline = section.querySelector(".custom-discipline");
 
     const isCustom = sign.discipline &&
@@ -304,3 +304,7 @@ document.getElementById("print").onclick = () => {
 // Initialise
 
 render();
+
+document.getElementById("about-link").addEventListener("click", () => {
+  document.getElementById("about-dialog").showModal();
+});
