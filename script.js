@@ -8,6 +8,8 @@ const emptyPerson = () => ({
 const emptySign = () => ({
     layout: "single",
     discipline: "",
+    showRoomNumber: false,
+    roomNumber: "",
     showDeskNumber: false,
     deskNumber: "",
     people: [emptyPerson()]
@@ -62,12 +64,21 @@ function renderInputs() {
             <label>Email</label>
             <input data-field="email"
                 placeholder="Email address">
-            <label>
-                <input type="checkbox" class="desk-toggle">
-                Show desk number
-            </label>
+            <div class="number-row">
+                <input class="room-number" placeholder="Room number">
+                <label>
+                    <input type="checkbox" class="room-toggle">
+                    Show room number
+                </label>
+            </div>
 
-            <input class="desk-number" placeholder="Desk number">
+            <div class="number-row">
+                <input class="desk-number" placeholder="Desk number">
+                <label>
+                    <input type="checkbox" class="desk-toggle">
+                    Show desk number
+                </label>
+            </div>
 
             <button class="duplicate">Duplicate</button>
             <button class="remove">Remove</button>
@@ -75,34 +86,34 @@ function renderInputs() {
         `;
 
         const disciplineSelect = section.querySelector(".discipline-select");
-        const customDiscipline = section.querySelector(".custom-discipline");
+    const customDiscipline = section.querySelector(".custom-discipline");
 
-        const isCustom = sign.discipline &&
-            !disciplines.includes(sign.discipline);
+    const isCustom = sign.discipline &&
+        !disciplines.includes(sign.discipline);
 
-        disciplineSelect.value = isCustom
-            ? "custom"
-            : sign.discipline;
+    disciplineSelect.value = isCustom
+        ? "custom"
+        : sign.discipline;
 
-        customDiscipline.hidden = !isCustom;
-        customDiscipline.value = isCustom ? sign.discipline : "";
+    customDiscipline.hidden = !isCustom;
+    customDiscipline.value = isCustom ? sign.discipline : "";
 
-        disciplineSelect.addEventListener("change", () => {
-            const custom = disciplineSelect.value === "custom";
+    disciplineSelect.addEventListener("change", () => {
+        const custom = disciplineSelect.value === "custom";
 
-            customDiscipline.hidden = !custom;
+        customDiscipline.hidden = !custom;
 
-            sign.discipline = custom
-                ? customDiscipline.value
-                : disciplineSelect.value;
+        sign.discipline = custom
+            ? customDiscipline.value
+            : disciplineSelect.value;
 
-            renderPreview();
-        });
+        renderPreview();
+    });
 
-        customDiscipline.addEventListener("input", () => {
-            sign.discipline = customDiscipline.value;
-            renderPreview();
-        });
+    customDiscipline.addEventListener("input", () => {
+        sign.discipline = customDiscipline.value;
+        renderPreview();
+    });
 
         section.querySelectorAll("input[data-field]").forEach(input =>
             {
@@ -147,23 +158,27 @@ function renderInputs() {
                 renderPreview();
             });
         });
-        const deskToggle = section.querySelector(".desk-toggle");
-        const deskInput = section.querySelector(".desk-number");
+        ["room", "desk"].forEach(type => {
+            const toggle = section.querySelector(`.${type}-toggle`);
+            const input = section.querySelector(`.${type}-number`);
+            const numberField = `${type}Number`;
+            const showField = type === "room"
+                ? "showRoomNumber"
+                : "showDeskNumber";
 
-        deskToggle.checked = sign.showDeskNumber;
-        deskInput.value = sign.deskNumber;
-        deskInput.hidden = !sign.showDeskNumber;
+            toggle.checked = sign[showField] || false;
+            input.value = sign[numberField] || "";
 
-        deskToggle.onchange = () => {
-            sign.showDeskNumber = deskToggle.checked;
-            deskInput.hidden = !deskToggle.checked;
-            renderPreview();
-        };
+            toggle.onchange = () => {
+                sign[showField] = toggle.checked;
+                renderPreview();
+            };
 
-        deskInput.oninput = () => {
-            sign.deskNumber = deskInput.value;
-            renderPreview();
-        };
+            input.oninput = () => {
+                sign[numberField] = input.value;
+                renderPreview();
+            };
+        });
 
         section.querySelector(".duplicate").onclick = () => {
             signs.splice(index + 1, 0, structuredClone(sign));
@@ -244,10 +259,10 @@ function renderPreview() {
         element.querySelector(".email").textContent =
             sign.people[0].email || "Email address";
 
-        element.querySelector(".desk-label").textContent =
-            sign.showDeskNumber && sign.deskNumber
-                ? "Desk: " + sign.deskNumber
-                : "";
+        element.querySelector(".desk-label").textContent = [
+            sign.showRoomNumber ? sign.roomNumber : "",
+            sign.showDeskNumber ? sign.deskNumber : ""
+        ].filter(Boolean).join(" · ");
 
             container.lastElementChild.appendChild(element);
             

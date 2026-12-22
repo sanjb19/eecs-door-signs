@@ -128,6 +128,7 @@ button:hover {
     background: var(--uq-purple);
     display: block;
     object-fit: cover;
+    object-position: 10%;
 }
 
 .sign-content {
@@ -203,7 +204,7 @@ button:hover {
     width: 210mm;
     height: 296mm;
     margin: 0;
-    padding: 0;
+    padding: 2mm;
     box-shadow: none;
     overflow: hidden;
     break-after: page;
@@ -245,9 +246,31 @@ button:hover {
 
 /* Desk number */
 
-.desk-toggle {
+/* Room and desk number controls */
+
+.number-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.number-row input {
+    min-width: 0;
+    margin: 0;
+}
+
+.number-row label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 12px;
+}
+
+.number-row input[type="checkbox"] {
     width: auto;
-    margin-right: 6px;
 }
 
 .purple-block {
@@ -312,4 +335,119 @@ button:hover {
 
 .custom-discipline[hidden] {
     display: none;
+}
+
+/* About and help */
+
+#about-link {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    width: fit-content;
+    background: none;
+    border: none;
+    color: #51247a;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 8px 12px;
+    margin-left: -12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+#about-link::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 8px;
+    right: 8px;
+    top: 50%;
+    height: 1em;
+    background: #e5d6f5;
+    border-radius: 4px;
+    transform: translateY(-50%) scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease;
+}
+
+#about-link:hover::before,
+#about-link:focus-visible::before {
+    transform: translateY(-50%) scaleX(1);
+}
+
+#about-dialog {
+    position: fixed;
+    width: 800px;
+    max-width: 92vw;
+    max-height: 90vh;
+    padding: 32px 40px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-y: auto;
+}
+
+#about-dialog h3 {
+    margin-top: 20px;
+    margin-bottom: 6px;
+}
+
+#about-dialog ul {
+    margin-top: 6px;
+    margin-bottom: 12px;
+}
+
+#about-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+#about-dialog h2 {
+    margin-top: 0;
+    color: #51247a;
+}
+
+#about-dialog a {
+    color: #51247a;
+    border: none;
+    outline: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+#close-about {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #51247a;
+    font-size: 26px;
+    font-weight: normal;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+#close-about:hover {
+    background: #e5d6f5;
+}
+
+#close-about:focus-visible {
+    outline: 2px solid #a88bc7;
+    outline-offset: 2px;
+}
+
+@media print {
+    #about-dialog {
+        display: none !important;
+    }
 }
