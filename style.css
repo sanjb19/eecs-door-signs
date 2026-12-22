@@ -339,7 +339,8 @@ button:hover {
 
 /* About and help */
 
-#about-link {
+#about-link,
+#changelog-link {
     position: relative;
     isolation: isolate;
     display: inline-block;
@@ -355,7 +356,8 @@ button:hover {
     font-size: 13px;
 }
 
-#about-link::before {
+#about-link::before,
+#changelog-link::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -371,8 +373,19 @@ button:hover {
 }
 
 #about-link:hover::before,
-#about-link:focus-visible::before {
+#about-link:focus-visible::before,
+#changelog-link:hover::before,
+#changelog-link:focus-visible::before {
     transform: translateY(-50%) scaleX(1);
+}
+
+#changelog-link {
+    margin-left: 0;
+}
+
+.nav-separator {
+    color: #aaa;
+    font-size: 13px;
 }
 
 #about-dialog {

@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Changelog | EECS Door Signs</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+            margin: 0;
+            padding: 40px 24px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #51247a;
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #51247a;
+        }
+
+        .intro {
+            color: #666;
+            margin-bottom: 32px;
+        }
+
+        .commit {
+            background: white;
+            position: relative;
+            border-left: 3px solid #51247a;
+            border-radius: 4px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+        }
+
+        .commit-date {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .commit h2 {
+            font-size: 17px;
+            margin: 8px 0;
+        }
+
+        .commit p {
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .commit-link {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            isolation: isolate;
+            display: block;
+            width: fit-content;
+            margin-left: auto;
+            padding: 8px 12px;
+            color: #51247a;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .commit-link::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            left: 8px;
+            right: 8px;
+            top: 50%;
+            height: 1em;
+            background: #e5d6f5;
+            border-radius: 4px;
+            transform: translateY(-50%) scaleX(0);
+            transform-origin: left;
+            transition: transform 200ms ease;
+        }
+
+        .commit-link:hover::before,
+        .commit-link:focus-visible::before {
+            transform: translateY(-50%) scaleX(1);
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <a href="index.html">← Back to signage generator</a>
+
+        <h1>Changelog</h1>
+
+        <p class="intro">
+            Updates and improvements.
+        </p>
+
+        <div id="commits">Loading updates...</div>
+    </main>
+
+    <script>
+        const apiUrl =
+            "https://api.github.com/repos/sanjb19/eecs-door-signs/commits?per_page=100";
+
+        async function loadCommits() {
+            const container = document.querySelector("#commits");
+
+            try {
+                const response = await fetch(apiUrl);
+
+                if (!response.ok) {
+                    throw new Error("Unable to retrieve commits");
+                }
+
+                const commits = await response.json();
+
+                container.innerHTML = "";
+
+                commits.forEach(item => {
+                    const message = item.commit.message.split("\n");
+                    const title = message.shift();
+                    const description = message.join("\n").trim();
+
+                    const date = new Date(
+                        item.commit.committer.date
+                    ).toLocaleDateString("en-AU", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric"
+                    });
+
+                    const entry = document.createElement("article");
+                    entry.className = "commit";
+
+                    entry.innerHTML = `
+                        <div class="commit-date"></div>
+                        <h2></h2>
+                        <p></p>
+                        <a class="commit-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            view on GitHub
+                        </a>
+                    `;
+
+                    entry.querySelector(".commit-date").textContent = date;
+                    entry.querySelector("h2").textContent = title;
+                    entry.querySelector("p").textContent = description;
+                    entry.querySelector("p").hidden = !description;
+                    entry.querySelector("a").href = item.html_url;
+
+                    container.appendChild(entry);
+                });
+
+            } catch (error) {
+                container.textContent =
+                    "Unable to load updates. Please try again later.";
+            }
+        }
+
+        loadCommits();
+    </script>
+</body>
+</html>
