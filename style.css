@@ -240,7 +240,8 @@ button:hover {
     margin-top: 1mm;
 }
 
-.designation:empty {
+.designation:empty,
+.email:empty {
     display: none;
 }
 

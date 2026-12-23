@@ -257,7 +257,7 @@ function renderPreview() {
             sign.people[0].designation;
 
         element.querySelector(".email").textContent =
-            sign.people[0].email || "Email address";
+            sign.people[0].email || "";
 
         element.querySelector(".desk-label").textContent = [
             sign.showRoomNumber ? sign.roomNumber : "",
