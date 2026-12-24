@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Sign Editor | EECS Door Signs</title>
+    <link rel="stylesheet" href="bulk.css">
+</head>
+<body>
+
+    <main id="bulk-editor">
+
+        <a href="index.html" class="back-link">
+            &larr; Back to signage generator
+        </a>
+
+        <h1>Bulk sign editor</h1>
+
+        <p>
+            Create, import and edit multiple door signs at once.
+        </p>
+
+                
+        <div class="toolbar">
+            <button id="import-csv"
+                title="Upload a CSV file containing staff details to populate the table.">
+                Import CSV
+            </button>
+
+            <button id="download-template"
+                title="Download a blank CSV with the required column headings. Fill it in using Excel, save it as a CSV and import it here.">
+                Download CSV template
+            </button>
+
+            <button id="add-row"
+                title="Add a new blank row to manually enter staff details.">
+                + Add row
+            </button>
+        </div>
+
+
+        <input type="file" id="csv-input" accept=".csv" hidden>
+
+        <div class="table-container">
+            <table id="sign-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Staff name</th>
+                        <th>Designation</th>
+                        <th>Discipline</th>
+                        <th>Room</th>
+                        <th>Desk</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="sign-rows">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bottom-toolbar">
+            <button id="add-row-bottom"
+                title="Add a new blank row to the table.">
+                + Add row
+            </button>
+        </div>
+
+        <div class="footer-toolbar">
+            <span id="sign-count">0 signs</span>
+           
+            <button id="preview-signs"
+                title="Generate door signs using the staff details in this table.">
+                Generate signs &rarr;
+            </button>
+
+        </div>
+
+    </main>
+
+    <script src="bulk.js"></script>
+
+</body>
+</html>

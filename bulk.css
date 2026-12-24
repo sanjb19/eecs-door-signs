@@ -1,0 +1,192 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --uq-purple: #51247a;
+    --light-purple: #e5d6f5;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eeeeee;
+    color: #222222;
+}
+
+#bulk-editor {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+p {
+    font-size: 14px;
+    color: #666666;
+}
+
+.back-link {
+    color: var(--uq-purple);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Toolbar */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 16px;
+}
+
+button {
+    padding: 10px 14px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background: white;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--light-purple);
+}
+
+/* Editable table */
+
+.table-container {
+    background: white;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 14px 10px;
+    background: #f7f4fa;
+    color: var(--uq-purple);
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 8px;
+    border-top: 1px solid #eeeeee;
+    font-size: 13px;
+}
+
+td input,
+td select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    font: inherit;
+}
+
+td input:focus,
+td select:focus {
+    outline: 2px solid var(--light-purple);
+    border-color: var(--uq-purple);
+}
+
+/* Footer */
+
+.footer-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+}
+
+#sign-count {
+    font-size: 13px;
+    color: #666666;
+}
+
+#preview-signs {
+    background: var(--uq-purple);
+    color: white;
+    border: none;
+}
+
+#preview-signs:hover {
+    background: #3b1b57;
+}
+
+/* Row controls */
+
+.row-number {
+    color: #888888;
+    text-align: center;
+}
+
+.row-actions {
+    white-space: nowrap;
+}
+
+.row-actions button {
+    padding: 6px 8px;
+    font-size: 11px;
+}
+
+.delete-row:hover {
+    background: #fce8e8;
+    color: #b42318;
+}
+
+/* Column widths */
+
+th:nth-child(1) {
+    width: 40px;
+}
+
+th:nth-child(2),
+th:nth-child(3) {
+    min-width: 180px;
+}
+
+th:nth-child(4) {
+    min-width: 260px;
+}
+
+th:nth-child(5),
+th:nth-child(6) {
+    width: 85px;
+}
+
+th:nth-child(7) {
+    min-width: 220px;
+}
+
+tbody tr:hover {
+    background: #fafafa;
+}
+
+
+/* Bottom add row button */
+
+.bottom-toolbar {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 12px;
+}
